@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --theme-dark: #1D2731;
+    --theme-surface: #243340;
+    --theme-surface-hover: #2d3f4f;
+    --theme-blue: #3B7EA1;
+    --theme-cyan: #00B0DA;
+    --theme-gold: #FDB515;
+    --theme-orange: #ED4E33;
+    --theme-red: #BB2031;
+    --theme-green: #779A3E;
+    --theme-steel: #526370;
+    --theme-mist: #EBF1F5;
+    --theme-khaki: #DDD5C7;
+    --font-serif: 'Lora', Georgia, serif;
+    --font-sans: 'Roboto', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Roboto Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--theme-dark);
+    color: var(--theme-mist);
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom scrollbars for industrial density */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #141c24;
+}
+::-webkit-scrollbar-thumb {
+  background: #3B7EA1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00B0DA;
+}

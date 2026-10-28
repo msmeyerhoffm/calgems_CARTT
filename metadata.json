@@ -1,0 +1,10 @@
+{
+  "name": "WellControl AR Training Simulator (WCART)",
+  "description": "Cross-platform AR & VR flight simulator and scenario authoring system for energy engineers, field inspectors, and well control specialists.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
