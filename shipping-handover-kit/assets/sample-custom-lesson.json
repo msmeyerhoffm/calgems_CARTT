@@ -1,0 +1,71 @@
+{
+  "id": "custom_inland_bope_inspection_2026",
+  "title": "District 4 (Bakersfield) Deep High-Pressure BOPE Witnessing",
+  "shortTitle": "District 4 High-P BOPE",
+  "description": "Custom CalGEM witnessing protocol for 10,000 psi rated blowout prevention systems in high-risk overpressured San Joaquin formations.",
+  "category": "bope",
+  "californiaCode": "14 CCR § 1722.5(c)",
+  "durationMinutes": 35,
+  "difficulty": "advanced",
+  "prerequisites": [
+    "CalGEM Basic Well Control (W-101)",
+    "API Spec 16A Flange & Gasket Standards"
+  ],
+  "learningObjectives": [
+    "Verify 10,000 psi rated BX-154 ring gasket groove seating before nipple-up.",
+    "Witness 250 psi low-pressure and 10,000 psi high-pressure shell test with zero drop in 5 minutes.",
+    "Operate Koomey 4-way hydraulic controls to close blind shear rams within 30 seconds."
+  ],
+  "steps": [
+    {
+      "stepIndex": 1,
+      "title": "Verify Wellhead Casinghead Flange & Gasket",
+      "instruction": "Inspect casinghead spool groove for pitting or corrosion. Verify new API BX-154 pressure-energized steel ring gasket is seated dry with zero grease.",
+      "regulatoryRequirement": "14 CCR § 1722.5 — Flanges must be thoroughly cleaned and verified prior to torquing.",
+      "targetCoordinates": { "x": 0, "y": 0.8, "z": 0 },
+      "actionRequired": "Inspect casinghead groove and confirm BX-154 gasket condition is clean.",
+      "verificationCriteria": "Flange groove inspected clean, zero grease on seal face, guide pins positioned.",
+      "associatedHotspotId": "casinghead_flange_groove"
+    },
+    {
+      "stepIndex": 2,
+      "title": "Nipple-Up Stack & Torque Flange Studs in Star Pattern",
+      "instruction": "Lower the BOPE stack onto casinghead guide pins. Cross-torque all 12 studs to 1,450 ft-lbs following API cross-star pattern.",
+      "regulatoryRequirement": "API Spec 6A & 16A — Controlled multi-pass cross-torquing prevents gasket pinch and leakage.",
+      "targetCoordinates": { "x": 0, "y": 1.2, "z": 0 },
+      "actionRequired": "Use digital torque wrench to torque studs: 1 -> 7 -> 4 -> 10 -> 2 -> 8 -> 5 -> 11 -> 3 -> 9 -> 6 -> 12.",
+      "verificationCriteria": "All 12 studs torqued to minimum 1,450 ft-lbs with equal stud thread extension.",
+      "associatedHotspotId": "stud_torque_circle"
+    },
+    {
+      "stepIndex": 3,
+      "title": "Witness Initial Low-Pressure Test (250 psi / 5 min)",
+      "instruction": "Seat cup test plug below BOP stack. Apply 250 psi test pressure using high-pressure cementing unit pump.",
+      "regulatoryRequirement": "14 CCR § 1722.5(a)(1) — Low pressure test must stabilize at 200–300 psi for 5 minutes with zero bleed-off.",
+      "targetCoordinates": { "x": 0, "y": 2.5, "z": 0 },
+      "actionRequired": "Seat test plug, pump to 250 psi, start 5-minute stabilization timer.",
+      "verificationCriteria": "Pressure stabilizes at 250 psi with no visible weep from flange perimeter or outlet valves.",
+      "associatedHotspotId": "test_plug_manifold"
+    },
+    {
+      "stepIndex": 4,
+      "title": "Witness High-Pressure Shell Test (10,000 psi / 5 min)",
+      "instruction": "Ramp test pressure to 10,000 psi MASP rating. Hold for 5 minutes witnessed on calibrated circular Barton chart recorder.",
+      "regulatoryRequirement": "14 CCR § 1722.5(a)(2) — High pressure test must equal or exceed maximum anticipated surface pressure (MASP).",
+      "targetCoordinates": { "x": 0, "y": 2.5, "z": 0 },
+      "actionRequired": "Ramp to 10,000 psi, verify Barton chart pen trace is flat.",
+      "verificationCriteria": "10,000 psi held for 5 minutes with zero observable pressure drop.",
+      "associatedHotspotId": "high_pressure_gauge"
+    },
+    {
+      "stepIndex": 5,
+      "title": "Actuate Blind Shear Rams via Koomey Hydraulic Control",
+      "instruction": "From Koomey remote panel, move 4-way valve lever to close blind shear rams. Verify hydraulic manifold pressure drops momentarily and recovers to 1,500 psi within 30 seconds.",
+      "regulatoryRequirement": "DOGGR M07 & 14 CCR § 1722.5(c) — Ram closure must complete within 30 seconds from accumulator power.",
+      "targetCoordinates": { "x": 0, "y": 3.6, "z": 0 },
+      "actionRequired": "Actuate blind shear ram switch to CLOSED position.",
+      "verificationCriteria": "Shear rams fully closed, mechanical ram locking screws engaged, closure time under 30 sec.",
+      "associatedHotspotId": "blind_shear_ram_bonnet"
+    }
+  ]
+}

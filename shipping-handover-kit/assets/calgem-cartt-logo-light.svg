@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <defs>
+    <linearGradient id="shieldGradL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1D2731" />
+      <stop offset="100%" stop-color="#243340" />
+    </linearGradient>
+  </defs>
+
+  <!-- Clean Light Whitepaper Background -->
+  <rect width="1200" height="320" rx="24" fill="#FFFFFF" stroke="#DDD5C7" stroke-width="2" />
+
+  <!-- LEFT: Emblem Badge -->
+  <g transform="translate(48, 36) scale(0.48)">
+    <path d="M256 56 L416 116 V248 C416 352 256 448 256 448 C256 448 96 352 96 248 V116 Z" 
+          fill="url(#shieldGradL)" stroke="#00B0DA" stroke-width="14" stroke-linejoin="round" />
+
+    <path d="M256 128 L332 352 H180 Z" fill="none" stroke="#FDB515" stroke-width="16" stroke-linejoin="round" />
+    <line x1="208" y1="264" x2="304" y2="264" stroke="#FDB515" stroke-width="12" />
+    <line x1="194" y1="312" x2="318" y2="312" stroke="#FDB515" stroke-width="12" />
+    <line x1="228" y1="208" x2="284" y2="208" stroke="#FDB515" stroke-width="10" />
+    <line x1="208" y1="264" x2="318" y2="312" stroke="#FDB515" stroke-width="6" opacity="0.8" />
+    <line x1="304" y1="264" x2="194" y2="312" stroke="#FDB515" stroke-width="6" opacity="0.8" />
+    <circle cx="256" cy="128" r="16" fill="#ED4E33" />
+    <circle cx="256" cy="128" r="7" fill="#FFFFFF" />
+    <rect x="160" y="352" width="192" height="12" rx="4" fill="#779A3E" />
+    <rect x="156" y="380" width="200" height="42" rx="10" fill="#1D2731" stroke="#00B0DA" stroke-width="4" />
+    <text x="256" y="410" font-family="'Roboto Mono', monospace" font-size="28" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="4">CARTT</text>
+  </g>
+
+  <!-- RIGHT: Typography & Regulatory Hierarchy -->
+  <g transform="translate(320, 72)">
+    <text x="0" y="16" font-family="'Roboto Mono', monospace" font-size="15" font-weight="700" fill="#3B7EA1" letter-spacing="3.5">
+      STATE OF CALIFORNIA · DEPARTMENT OF CONSERVATION
+    </text>
+
+    <text x="0" y="48" font-family="'Roboto', sans-serif" font-size="22" font-weight="800" fill="#1D2731" letter-spacing="0.5">
+      CALIFORNIA GEOLOGIC ENERGY MANAGEMENT DIVISION (CalGEM)
+    </text>
+
+    <text x="0" y="104" font-family="'Lora', serif" font-size="44" font-weight="700" fill="#1D2731" letter-spacing="-0.5">
+      CalGEM AR Training Tool <tspan fill="#3B7EA1">(CARTT)</tspan>
+    </text>
+
+    <text x="0" y="146" font-family="'Roboto', sans-serif" font-size="18" font-weight="500" fill="#526370">
+      Field Engineering &amp; Oilfield Well Control Virtual Simulator · 14 CCR § 1722.5
+    </text>
+
+    <g transform="translate(0, 172)">
+      <rect x="0" y="0" width="128" height="26" rx="6" fill="#F0F4F8" stroke="#3B7EA1" stroke-width="1.5" />
+      <text x="64" y="17" font-family="'Roboto Mono', monospace" font-size="11" font-weight="700" fill="#3B7EA1" text-anchor="middle">WEBXR / 3D PBR</text>
+
+      <rect x="140" y="0" width="168" height="26" rx="6" fill="#FFFBF0" stroke="#FDB515" stroke-width="1.5" />
+      <text x="224" y="17" font-family="'Roboto Mono', monospace" font-size="11" font-weight="700" fill="#8C6200" text-anchor="middle">KOOMEY DOGGR M07</text>
+
+      <rect x="320" y="0" width="160" height="26" rx="6" fill="#F4F8EE" stroke="#779A3E" stroke-width="1.5" />
+      <text x="400" y="17" font-family="'Roboto Mono', monospace" font-size="11" font-weight="700" fill="#4B6324" text-anchor="middle">FIRESTORE SYNC</text>
+
+      <rect x="492" y="0" width="148" height="26" rx="6" fill="#FCF0EF" stroke="#ED4E33" stroke-width="1.5" />
+      <text x="566" y="17" font-family="'Roboto Mono', monospace" font-size="11" font-weight="700" fill="#B02511" text-anchor="middle">DESKTOP PWA</text>
+    </g>
+  </g>
+</svg>

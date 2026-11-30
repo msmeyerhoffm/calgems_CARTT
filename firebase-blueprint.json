@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "Session": {
+      "title": "Classroom Session",
+      "description": "A live training session with multiple participants.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 100 },
+        "instructorName": { "type": "string", "maxLength": 100 },
+        "district": { "type": "string", "maxLength": 100 },
+        "activeLessonId": { "type": "string", "maxLength": 50 },
+        "activeStepIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "broadcastMessage": { "type": "string", "maxLength": 500 },
+        "isLive": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["waiting", "live", "closed"] },
+        "bopeState": { "type": "object" },
+        "nippleUpState": { "type": "object" },
+        "koomeyState": { "type": "object" },
+        "wellboreState": { "type": "object" },
+        "wellheadState": { "type": "object" }
+      },
+      "required": ["sessionId", "title", "instructorName", "createdAt"]
+    },
+    "Participant": {
+      "title": "Session Participant",
+      "description": "A student attending a live session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "format": "email" },
+        "title": { "type": "string", "maxLength": 100 },
+        "district": { "type": "string", "maxLength": 100 },
+        "spatialMode": { "type": "string", "enum": ["studio", "camera-ar", "webxr-ar", "webxr-vr"] },
+        "currentStepIndex": { "type": "integer" },
+        "status": { "type": "string" },
+        "lastActive": { "type": "string", "format": "date-time" },
+        "wellheadPsi": { "type": "number" },
+        "accumulatorPsi": { "type": "number" },
+        "faultInjected": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "spatialMode"]
+    }
+  },
+  "firestore": {
+    "/sessions/{sessionId}": {
+      "schema": "Session",
+      "description": "Primary session documents."
+    },
+    "/sessions/{sessionId}/participants/{participantId}": {
+      "schema": "Participant",
+      "description": "Students in the session."
+    }
+  }
+}

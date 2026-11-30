@@ -5,10 +5,24 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [
+      react(),
+      tailwindcss(),
+      {
+        name: 'cartt-no-cache-sw',
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            if (req.url === '/sw.js' || req.url === '/' || req.url === '/index.html') {
+              res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+            }
+            next();
+          });
+        },
+      },
+    ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {

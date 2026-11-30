@@ -5,6 +5,7 @@
 | Layer | Technology | Role |
 | :--- | :--- | :--- |
 | **Framework** | React 19 + TypeScript + Vite | Modular UI component tree, hooks, and build pipeline |
+| **Server** | Node.js + Express + tsx | Production-ready server hosting and development middleware |
 | **Spatial 3D Engine** | Three.js (r160+) | Procedural PBR geometry, lighting rigs, raycasting, kinematics |
 | **Spatial XR Bridge** | W3C WebXR Device API | Stereoscopic immersive sessions (`immersive-ar`, `immersive-vr`) |
 | **Desktop AR Passthrough**| WebRTC `getUserMedia` | Live webcam background feed with planar perspective projection |

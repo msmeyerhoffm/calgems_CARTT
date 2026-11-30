@@ -24,7 +24,8 @@ import {
   Share2,
   Video,
   Glasses,
-  Move3d
+  Move3d,
+  UserCheck
 } from 'lucide-react';
 
 interface Props {
@@ -43,7 +44,8 @@ export const ClassroomSessionModal: React.FC<Props> = ({ isOpen, onClose }) => {
     removeParticipant,
     broadcastMessageToClass,
     syncStepToAllTrainees,
-    injectFaultToParticipant
+    injectFaultToParticipant,
+    setShareWorkModalOpen
   } = useLesson();
 
   const [activeTab, setActiveTab] = useState<'roster' | 'add_attendee' | 'bulk_import' | 'broadcast'>('roster');
@@ -157,6 +159,17 @@ export const ClassroomSessionModal: React.FC<Props> = ({ isOpen, onClose }) => {
           </div>
           <div className="flex items-center gap-2">
             <button
+              onClick={() => {
+                onClose();
+                setShareWorkModalOpen(true);
+              }}
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#779A3E]/20 hover:bg-[#779A3E]/30 text-xs font-mono text-[#779A3E] border border-[#779A3E]/60 rounded-lg font-bold transition-colors"
+              title="Get Shareable Participant Link (To Show People Your Work Live)"
+            >
+              <Share2 className="w-3.5 h-3.5" />
+              <span>Share Participant Link</span>
+            </button>
+            <button
               onClick={handleCopyJoinLink}
               className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1D2731] hover:bg-[#243340] text-xs font-mono text-[#00B0DA] border border-[#00B0DA]/40 rounded-lg transition-colors"
             >
@@ -241,6 +254,39 @@ export const ClassroomSessionModal: React.FC<Props> = ({ isOpen, onClose }) => {
                     {session.participants.filter((p) => p.status.startsWith('online')).length} Online
                   </span>
                 </div>
+              </div>
+
+              {/* 1-Click Load Test Trainee Callout */}
+              <div className="bg-[#1D2731] border-2 border-[#00B0DA] p-3.5 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[#00B0DA] flex items-center justify-center font-bold text-slate-900 font-mono text-sm shrink-0 shadow">
+                    ER
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-mono text-[#00B0DA] font-bold uppercase tracking-wider">
+                        ⭐ 1-Click Test Trainee Account
+                      </span>
+                      <span className="text-[9px] bg-[#779A3E]/20 text-[#779A3E] border border-[#779A3E]/40 px-1.5 py-0.2 rounded font-mono font-bold">
+                        READY TO TEST
+                      </span>
+                    </div>
+                    <h4 className="font-bold text-white text-xs">Elena Rostova — Associate Oil &amp; Gas Eng (AOGE)</h4>
+                    <span className="text-[11px] text-[#DDD5C7]">Coastal District · In VR / Camera AR · Step 5/7 (98% Score)</span>
+                  </div>
+                </div>
+                <button
+                  onClick={() => {
+                    const p = session.participants.find((x) => x.id === 'aoge_elena_rostova') || session.participants[0];
+                    if (p) setActiveParticipant(p);
+                    setUserRole('trainee');
+                    onClose();
+                  }}
+                  className="w-full sm:w-auto px-4 py-2 bg-[#00B0DA] hover:bg-[#00B0DA]/90 text-slate-900 font-bold text-xs rounded-lg shadow-md transition-all flex items-center justify-center gap-1.5 hover:scale-105 shrink-0 cursor-pointer"
+                >
+                  <UserCheck className="w-4 h-4" />
+                  <span>Load This Participant &amp; Start Testing</span>
+                </button>
               </div>
 
               {/* Roster Table */}

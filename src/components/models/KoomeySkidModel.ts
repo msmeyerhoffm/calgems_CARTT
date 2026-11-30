@@ -79,6 +79,7 @@ export function createKoomeySkidModel(): KoomeyMeshReferences {
   const pumpMesh = new THREE.Mesh(pumpGeo, redMat);
   pumpMesh.position.set(-1.8, 0.8, 0.7);
   pumpMesh.castShadow = true;
+  pumpMesh.userData = { directAction: 'koomey_pump', partId: 'triplex_pump' };
   rootGroup.add(pumpMesh);
 
   // Electric Motor Cylinder
@@ -86,6 +87,7 @@ export function createKoomeySkidModel(): KoomeyMeshReferences {
   const motor = new THREE.Mesh(motorGeo, darkMat);
   motor.rotation.z = Math.PI / 2;
   motor.position.set(-2.4, 0.8, 0.7);
+  motor.userData = { directAction: 'koomey_pump', partId: 'triplex_pump' };
   rootGroup.add(motor);
 
   // Accumulator Bottles (16 bottles: 2 rows of 8 bottles)
@@ -203,18 +205,28 @@ export function createKoomeySkidModel(): KoomeyMeshReferences {
     leverKnob.position.set(lx, 0.48, 0);
     leversGroup.add(leverKnob);
   }
+  leversGroup.traverse((child) => {
+    child.userData.directAction = 'koomey_drawdown';
+    child.userData.partId = 'four_way_levers';
+  });
   rootGroup.add(leversGroup);
 
   const updateKinematics = (state: KoomeySkidState) => {
     // Bladder expands as hydraulic fluid drains during drawdown:
-    // When charged at 3000 psi: fluid volume is high (0.8), bladder is compressed (0.8)
-    // When pressure drops to 1660 psi: fluid drops, bladder expands downward
     const fraction = (state.accumulatorPsi - 1000) / 2000; // 0 to 1
     const clamped = Math.max(0.1, Math.min(1.0, fraction));
 
     bladderMesh.scale.set(1.0, 1.4 - clamped * 0.4, 1.0);
     fluidMesh.scale.set(1.0, clamped, 1.0);
     fluidMesh.position.y = -0.5 - (1.0 - clamped) * 0.25;
+
+    // Throw hydraulic 4-way levers visually as drawdown progresses
+    leversGroup.children.forEach((child, idx) => {
+      if (idx % 3 === 1) {
+        const leverIdx = Math.floor(idx / 3);
+        child.rotation.z = state.drawdownStep > leverIdx + 1 ? -0.45 : 0.35;
+      }
+    });
 
     // Pump vibration simulation when powerOn is true
     if (state.powerOn) {

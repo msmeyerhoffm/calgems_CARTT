@@ -1,0 +1,92 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Master Deny-All Gate
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Entity Validations
+    function isValidSession(data) {
+      return data.keys().hasAll(['sessionId', 'title', 'instructorName', 'createdAt']) &&
+             data.keys().hasOnly([
+               'sessionId', 'title', 'instructorName', 'district', 'activeLessonId', 
+               'activeStepIndex', 'createdAt', 'broadcastMessage', 'isLive', 'status',
+               'bopeState', 'nippleUpState', 'koomeyState', 'wellboreState', 'wellheadState'
+             ]) &&
+             data.sessionId is string && data.sessionId.size() <= 128 &&
+             data.title is string && data.title.size() <= 100 &&
+             data.instructorName is string && data.instructorName.size() <= 100 &&
+             data.createdAt is string && data.createdAt.size() <= 64 &&
+             (!('district' in data) || (data.district is string && data.district.size() <= 100)) &&
+             (!('activeLessonId' in data) || (data.activeLessonId is string && data.activeLessonId.size() <= 50)) &&
+             (!('broadcastMessage' in data) || (data.broadcastMessage is string && data.broadcastMessage.size() <= 500));
+    }
+
+    function isValidParticipant(data) {
+      return data.keys().hasAll(['id', 'name', 'email', 'spatialMode']) &&
+             data.keys().hasOnly([
+               'id', 'name', 'email', 'title', 'district', 'spatialMode', 
+               'currentStepIndex', 'status', 'lastActive', 'wellheadPsi', 
+               'accumulatorPsi', 'faultInjected', 'avatarColor', 'totalSteps', 
+               'scorePercent', 'drawdownPassed'
+             ]) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.name is string && data.name.size() <= 100 &&
+             data.email is string && data.email.size() <= 200 &&
+             data.spatialMode in ['studio', 'camera-ar', 'webxr-ar', 'webxr-vr'];
+    }
+
+    // Collection: Sessions
+    match /sessions/{sessionId} {
+      // Path Hardening: Anyone who knows the session ID can read this specific session
+      allow get: if isValidId(sessionId);
+      
+      // Listing all sessions is denied to prevent scraping
+      allow list: if false;
+      
+      allow create: if isValidId(sessionId) && isValidSession(incoming());
+      
+      allow update: if isValidId(sessionId) && (
+        isValidSession(incoming()) && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'activeLessonId', 'activeStepIndex', 'broadcastMessage', 'title', 'isLive', 'status',
+            'bopeState', 'nippleUpState', 'koomeyState', 'wellboreState', 'wellheadState'
+          ])
+        )
+      );
+      
+      allow delete: if false;
+
+      // Sub-collection: Participants
+      match /participants/{participantId} {
+        // Path Hardening: Anyone viewing the session can read a participant document
+        allow get: if isValidId(participantId);
+        
+        // Anyone in the session can list the participants in this specific session
+        allow list: if isValidId(sessionId);
+        
+        allow create, update: if isValidId(participantId) && isValidParticipant(incoming());
+        allow delete: if isSignedIn() && isValidId(participantId);
+      }
+    }
+  }
+}
+

@@ -1,6 +1,6 @@
 {
-  "name": "WellControl AR Training Simulator (WCART)",
-  "description": "Cross-platform AR & VR flight simulator and scenario authoring system for energy engineers, field inspectors, and well control specialists.",
+  "name": "CalGEM AR Training Tool (CARTT)",
+  "description": "Cross-platform spatial flight simulator for CalGEM engineers and field inspectors to practice oilfield equipment inspection and well control procedures in AR/VR.",
   "requestFramePermissions": [
     "camera"
   ],

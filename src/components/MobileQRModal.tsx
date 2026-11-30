@@ -27,27 +27,15 @@ export const MobileQRModal: React.FC = () => {
   const [copied, setCopied] = useState<boolean>(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  // URL options
-  const DEV_URL = 'https://ais-dev-ugqfehx4j4txjlh2hcrzmr-5625590165.us-west2.run.app';
-  const PREVIEW_URL = 'https://ais-pre-ugqfehx4j4txjlh2hcrzmr-5625590165.us-west2.run.app';
+// Always generate a locked trainee join link for the active trainer session
+const currentOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://ais-pre-ugqfehx4j4txjlh2hcrzmr-5625590165.us-west2.run.app';
+const traineeJoinUrl = `${currentOrigin}?session=${encodeURIComponent(session.sessionId)}&role=trainee`;
 
-  // Determine intelligent default: if current origin is a valid run.app URL, prefer it
-  const currentOrigin = typeof window !== 'undefined' && window.location.origin.includes('run.app')
-    ? window.location.origin
-    : DEV_URL;
+const [activeUrl, setActiveUrl] = useState<string>(traineeJoinUrl);
 
-  const [selectedUrlType, setSelectedUrlType] = useState<'dev' | 'preview' | 'browser'>('dev');
-  const [activeUrl, setActiveUrl] = useState<string>(DEV_URL);
-
-  useEffect(() => {
-    if (selectedUrlType === 'dev') {
-      setActiveUrl(DEV_URL);
-    } else if (selectedUrlType === 'preview') {
-      setActiveUrl(PREVIEW_URL);
-    } else {
-      setActiveUrl(currentOrigin);
-    }
-  }, [selectedUrlType, currentOrigin]);
+useEffect(() => {
+  setActiveUrl(traineeJoinUrl);
+}, [traineeJoinUrl]);
 
   // Render real QR Code on canvas whenever activeUrl or modal open state changes
   useEffect(() => {
@@ -92,7 +80,7 @@ export const MobileQRModal: React.FC = () => {
             </div>
             <div>
               <h2 className="font-serif font-bold text-lg text-white">
-                View WellControl AR on Your Mobile Phone
+                View CARTT on Your Mobile Phone
               </h2>
               <p className="text-xs text-slate-400">
                 Point your iPhone or Android camera at the QR code below for instant mobile access
@@ -110,52 +98,15 @@ export const MobileQRModal: React.FC = () => {
 
         {/* Modal Body */}
         <div className="p-6 space-y-6 overflow-y-auto">
-          {/* URL Preset Selector Bar */}
           <div className="bg-[#172028] p-3 rounded-lg border border-slate-700/70">
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                 <Radio className="w-3.5 h-3.5 text-[#00B0DA]" />
-                Select Mobile Connection Route:
+                Connected Route: <span className="text-[#00B0DA] font-mono ml-1">{activeUrl}</span>
               </span>
               <span className="text-[11px] font-mono text-[#779A3E] font-medium">
                 ● Live Server Active
               </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-              <button
-                onClick={() => setSelectedUrlType('dev')}
-                className={`p-2 rounded-lg text-left border transition-all ${
-                  selectedUrlType === 'dev'
-                    ? 'bg-[#3B7EA1]/30 border-[#00B0DA] text-white shadow-sm ring-1 ring-[#00B0DA]/40'
-                    : 'bg-[#243340]/60 border-slate-700 text-slate-400 hover:bg-[#243340]'
-                }`}
-              >
-                <div className="font-bold flex items-center justify-between">
-                  <span>Development Server (Active)</span>
-                  <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#779A3E]/30 text-[#779A3E] font-mono">Recommended</span>
-                </div>
-                <div className="text-[10px] text-slate-400 mt-0.5 truncate">
-                  Direct live instance. Requires Google login on phone.
-                </div>
-              </button>
-
-              <button
-                onClick={() => setSelectedUrlType('preview')}
-                className={`p-2 rounded-lg text-left border transition-all ${
-                  selectedUrlType === 'preview'
-                    ? 'bg-[#3B7EA1]/30 border-[#00B0DA] text-white shadow-sm ring-1 ring-[#00B0DA]/40'
-                    : 'bg-[#243340]/60 border-slate-700 text-slate-400 hover:bg-[#243340]'
-                }`}
-              >
-                <div className="font-bold flex items-center justify-between">
-                  <span>Shared Public Preview</span>
-                  <span className="text-[9px] px-1.5 py-0.5 rounded bg-slate-700 text-slate-300 font-mono">Post-Share</span>
-                </div>
-                <div className="text-[10px] text-slate-400 mt-0.5 truncate">
-                  Available once 'Share' is clicked in AI Studio.
-                </div>
-              </button>
             </div>
           </div>
 
