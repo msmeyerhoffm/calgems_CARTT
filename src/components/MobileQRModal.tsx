@@ -27,9 +27,12 @@ export const MobileQRModal: React.FC = () => {
   const [copied, setCopied] = useState<boolean>(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-// Always generate a locked trainee join link for the active trainer session
-const currentOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://ais-pre-ugqfehx4j4txjlh2hcrzmr-5625590165.us-west2.run.app';
-const traineeJoinUrl = `${currentOrigin}?session=${encodeURIComponent(session.sessionId)}&role=trainee`;
+// Always generate a locked trainee join link for the active trainer session & host subpath
+const currentBaseUrl =
+  typeof window !== 'undefined'
+    ? `${window.location.origin}${window.location.pathname.replace(/index\.html$/, '')}`
+    : 'https://ais-pre-ugqfehx4j4txjlh2hcrzmr-5625590165.us-west2.run.app/';
+const traineeJoinUrl = `${currentBaseUrl}?session=${encodeURIComponent(session.sessionId)}&role=trainee`;
 
 const [activeUrl, setActiveUrl] = useState<string>(traineeJoinUrl);
 

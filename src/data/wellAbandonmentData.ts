@@ -61,7 +61,7 @@ export const WELL_ABD_IMAGES = {
   realWellheadTree: realWellheadTreeImg,
   realEnvironmentalLease: realEnvironmentalLeaseImg,
   realWellboreTopDown: realWellboreTopDownImg,
-  referenceCutaway: '/assets/aistudio/Media_item_1__7__3ff67b70.jpg'
+  referenceCutaway: `${import.meta.env.BASE_URL}assets/aistudio/Media_item_1__7__3ff67b70.jpg`
 };
 
 /** Official uploaded Terminator 3 & BOPE PDF/PPT documents embedded in the AR workspace */
@@ -79,7 +79,7 @@ export const WELL_ABD_DOCUMENTS: OfficialDocumentRef[] = [
     id: 'doc_wellbore_diagram',
     title: 'Wellbore Diagram — Terminator 3',
     subtitle: 'Section 39 Unit 3 · API 04-021-00197 · TD 6,792 ft',
-    url: '/assets/aistudio/Wellbore_Diagram_-_Terminator_3_42dcd518.pdf',
+    url: `${import.meta.env.BASE_URL}assets/aistudio/Wellbore_Diagram_-_Terminator_3_42dcd518.pdf`,
     category: 'diagram',
     highlights: [
       '9-5/8" 36# J-55 Surface Casing @ 1,620\' (Cemented to surface)',
@@ -92,7 +92,7 @@ export const WELL_ABD_DOCUMENTS: OfficialDocumentRef[] = [
     id: 'doc_pa_program',
     title: 'P&A Program & Cement Calculation Sheet — Terminator 3',
     subtitle: '14-Step Program + Page 2 Well Construction Cement Math',
-    url: '/assets/aistudio/P_A_program_-_Terminator_3_3bc609c2.pdf',
+    url: `${import.meta.env.BASE_URL}assets/aistudio/P_A_program_-_Terminator_3_3bc609c2.pdf`,
     category: 'program',
     highlights: [
       'Surface Casing: 600 sx Lead (1.34) + 250 sx Tail (1.15) = 1,092 CF → 2,026\' fill',
@@ -105,7 +105,7 @@ export const WELL_ABD_DOCUMENTS: OfficialDocumentRef[] = [
     id: 'doc_pa_permit',
     title: 'CalGEM P&A Permit — Terminator 3',
     subtitle: 'Mandatory Witnessing Requirements (SHALL vs. MAY)',
-    url: '/assets/aistudio/P_A_Permit_-_Terminator_3_625b98f1.pdf',
+    url: `${import.meta.env.BASE_URL}assets/aistudio/P_A_Permit_-_Terminator_3_625b98f1.pdf`,
     category: 'permit',
     highlights: [
       'CalGEM SHALL witness fill tag @ 6,024\' and bottom plug tag ≤ 5,410\' (≥ 3,000 lb)',
@@ -118,7 +118,7 @@ export const WELL_ABD_DOCUMENTS: OfficialDocumentRef[] = [
     id: 'doc_bope_ppt',
     title: 'BOPE Clinic 2026 Presentation Deck',
     subtitle: 'API RP 53 · 14 CCR § 1722.5 · 2-Min Accumulator Drawdown',
-    url: '/assets/aistudio/BOPE_Clinic_2026.pptx_c1a3f189.pdf',
+    url: `${import.meta.env.BASE_URL}assets/aistudio/BOPE_Clinic_2026.pptx_c1a3f189.pdf`,
     category: 'ppt',
     highlights: [
       'Class II 3M BOPE stack configuration required for Terminator 3 Step 1',

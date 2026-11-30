@@ -64,7 +64,8 @@ export const ClassroomSessionModal: React.FC<Props> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   const handleCopyJoinLink = () => {
-    navigator.clipboard.writeText(`${window.location.origin}?session=${session.sessionId}`);
+    const baseUrl = `${window.location.origin}${window.location.pathname.replace(/index\.html$/, '')}`;
+    navigator.clipboard.writeText(`${baseUrl}?session=${encodeURIComponent(session.sessionId)}&role=trainee`);
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2500);
   };

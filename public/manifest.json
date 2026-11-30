@@ -1,10 +1,10 @@
 {
-  "id": "/",
+  "id": "./",
   "name": "CalGEM AR Training Tool (CARTT)",
   "short_name": "CARTT",
   "description": "Oilfield well control, BOPE, wellbore abandonment, and environmental inspection simulator.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "theme_color": "#1D2731",
@@ -12,19 +12,19 @@
   "categories": ["education", "utilities", "productivity"],
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-maskable.png",
+      "src": "./icon-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

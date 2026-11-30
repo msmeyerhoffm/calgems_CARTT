@@ -1,11 +1,11 @@
 // Service Worker for CalGEM AR Training Tool (CARTT)
-// v4: Auto-purges stale cartt-cache-v1/v2/v3, unregisters on dev previews, and forces live reload of stuck tabs
-const CACHE_NAME = 'cartt-cache-v4';
+// v5: GitHub Pages subpath-safe relative caching, auto-purges older caches, network-first for live updates
+const CACHE_NAME = 'cartt-cache-v5';
 const ASSETS_TO_CACHE = [
-  '/manifest.json',
-  '/icon-192.png',
-  '/icon-512.png',
-  '/icon.svg'
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
+  './icon.svg'
 ];
 
 function isDevHost() {
@@ -104,7 +104,7 @@ self.addEventListener('fetch', (event) => {
         return caches.match(event.request).then((cachedResponse) => {
           if (cachedResponse) return cachedResponse;
           if (event.request.mode === 'navigate') {
-            return caches.match('/');
+            return caches.match('./');
           }
           return new Response('Offline', { status: 503 });
         });

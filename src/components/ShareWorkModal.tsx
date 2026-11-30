@@ -69,19 +69,22 @@ export const ShareWorkModal: React.FC<Props> = ({ isOpen, onClose }) => {
   const [copiedCode, setCopiedCode] = useState<boolean>(false);
   const [copiedGitCmd, setCopiedGitCmd] = useState<boolean>(false);
   const [inputCode, setInputCode] = useState<string>('');
-  const [activeUrlType, setActiveUrlType] = useState<'public' | 'local'>('public');
+  const [activeUrlType, setActiveUrlType] = useState<'public' | 'local'>('local');
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  // The live public preview URL (accessible worldwide by any human without local setup)
-  const publicOrigin = 'https://ais-pre-ugqfehx4j4txjlh2hcrzmr-5625590165.us-west2.run.app';
-  const localOrigin = typeof window !== 'undefined' ? window.location.origin : publicOrigin;
-  const currentOrigin = activeUrlType === 'public' ? publicOrigin : localOrigin;
+  // Use the active live host + subpath (works automatically on GitHub Pages, custom domains & AI Studio)
+  const fallbackOrigin = 'https://ais-pre-ugqfehx4j4txjlh2hcrzmr-5625590165.us-west2.run.app';
+  const liveAppUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}${window.location.pathname.replace(/index\.html$/, '')}`
+      : fallbackOrigin;
+  const currentOrigin = activeUrlType === 'local' ? liveAppUrl : fallbackOrigin;
 
   // THE ONE LINK FOR TRAINERS: Root app URL
   const trainerSuiteUrl = currentOrigin;
 
   // PARTICIPANT LIVE ROOM LINK: Target session + trainee role
-  const participantLiveUrl = `${currentOrigin}?session=${session.sessionId}&role=trainee`;
+  const participantLiveUrl = `${currentOrigin}?session=${encodeURIComponent(session.sessionId)}&role=trainee`;
 
   // Render Giant QR Code for participant join
   useEffect(() => {
